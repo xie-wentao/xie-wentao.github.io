@@ -21,8 +21,8 @@
     margin-top: 0;
   }
 
-  // First paragraph — slightly larger, editorial lead-in
-  > p:first-of-type {
+  > p:first-of-type,
+  > .home-research-copy {
     font-size: 1.0625rem;
     line-height: 1.8;
     color: var(--text-primary);
@@ -37,7 +37,7 @@
   letter-spacing: -0.02em;
   line-height: 1.15;
   margin-top: 0;
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-10);
   color: var(--text-primary);
 
   &::after {
