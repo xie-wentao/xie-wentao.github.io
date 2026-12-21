@@ -24,8 +24,8 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  width: min(68%, 620px);
-  aspect-ratio: 1552 / 1013;
+  width: min(46%, 340px);
+  height: 82%;
   background: url('/images/hkbu-building-silhouette.png') right bottom / contain no-repeat;
   opacity: .11;
   pointer-events: none;
@@ -38,5 +38,5 @@
 }
 
 @media (max-width: 575px) {
-  .opening-callout::before { width: 95%; opacity: .07; }
+  .opening-callout::before { width: 75%; height: 55%; opacity: .07; }
 }
