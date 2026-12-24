@@ -24,8 +24,15 @@
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
   <meta name="theme-color" content="{{ site.accent_color | default: '#1a7a6d' }}">
   <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
-  <link rel="icon" href="{{ site.photo | prepend: '/images/' | relative_url }}" type="image/jpeg">
-  <link rel="apple-touch-icon" href="{{ site.photo | prepend: '/images/' | relative_url }}">
+  {% assign site_icon = site.favicon | default: site.photo %}
+  {% if site_icon contains '.svg' %}
+  <link rel="icon" href="{{ site_icon | prepend: '/images/' | relative_url }}" type="image/svg+xml">
+  {% elsif site_icon contains '.png' %}
+  <link rel="icon" href="{{ site_icon | prepend: '/images/' | relative_url }}" type="image/png">
+  {% else %}
+  <link rel="icon" href="{{ site_icon | prepend: '/images/' | relative_url }}" type="image/jpeg">
+  {% endif %}
+  <link rel="apple-touch-icon" href="{{ site_icon | prepend: '/images/' | relative_url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.name | escape }}" href="{{ '/feed.xml' | absolute_url }}">
 
   <!-- Accent color from config; light/dark variants are derived in _sass/base/_variables.scss -->
