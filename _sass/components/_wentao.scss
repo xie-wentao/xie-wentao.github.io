@@ -1,9 +1,36 @@
 // Site-specific additions to the upstream template.
+// HKBU emblem palette (from images/hkbu.svg: #00529b blue, #d3af7e gold)
+:root {
+  --hkbu-gold: #d3af7e;
+  --hkbu-gold-strong: #b88c4a;
+  --hkbu-gold-text: #8f672d;
+}
+
+[data-bs-theme="dark"] {
+  --accent: color-mix(in srgb, var(--accent-base) 48%, white);
+  --accent-hover: color-mix(in srgb, var(--accent-base) 34%, white);
+  --hkbu-gold: #d3af7e;
+  --hkbu-gold-strong: #dfc094;
+  --hkbu-gold-text: #e0c08f;
+}
+
+h1::after, h2::after {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--hkbu-gold-strong) 100%);
+}
+
+.profile-card::before {
+  background: var(--accent);
+}
+
+.profile-card .profile-photo {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--hkbu-gold) 70%, transparent), var(--shadow-md);
+}
+
 .publication-body { display: flex; gap: var(--space-4); align-items: flex-start; clear: both; }
 .publication-thumb { width: 170px; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border: 0; border-radius: var(--radius-md); flex-shrink: 0; }
 .publication-text { min-width: 0; }
 .pub-entry .pub-title { font-family: 'DM Sans', sans-serif; font-size: 1rem; line-height: 1.5; margin: 0 0 var(--space-2); }
-.publication-award { color: var(--accent); font-size: .8125rem; margin: var(--space-2) 0 0; }
+.publication-award { color: var(--hkbu-gold-text); font-weight: 500; font-size: .8125rem; margin: var(--space-2) 0 0; }
 .profile-photo { object-position: center 25%; }
 @media (max-width: 575px) { .publication-body { flex-direction: column; } .publication-thumb { width: 100%; } }
 
@@ -16,7 +43,7 @@
 .opening-callout {
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(135deg, var(--accent-light), color-mix(in srgb, var(--accent-base) 3%, var(--bg-card)));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-base) 7%, var(--bg-card)), color-mix(in srgb, var(--hkbu-gold) 10%, var(--bg-card)));
 }
 
 .opening-callout::before {
@@ -26,7 +53,9 @@
   bottom: 0;
   width: min(46%, 340px);
   height: 82%;
-  background: url('/images/hkbu-building-silhouette.png') right bottom / contain no-repeat;
+  background: var(--accent);
+  -webkit-mask: url('/images/hkbu-building-silhouette.png') right bottom / contain no-repeat;
+  mask: url('/images/hkbu-building-silhouette.png') right bottom / contain no-repeat;
   opacity: .11;
   pointer-events: none;
   z-index: 0;
